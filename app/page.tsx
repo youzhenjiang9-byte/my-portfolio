@@ -179,13 +179,22 @@ function GalleryCard({
 
   const matchedWork = works.find((w) => w.slug === item.slug);
 
+  function handleMove(e: React.MouseEvent<HTMLElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    e.currentTarget.style.setProperty("--mx", `${x}%`);
+    e.currentTarget.style.setProperty("--my", `${y}%`);
+  }
+
   return (
     <Link href={`/work/${item.slug}`}>
       <motion.article
-        whileHover={{ y: -6, scale: 1.015 }}
+        onMouseMove={handleMove}
+        whileHover={{ y: -8, scale: 1.015 }}
         transition={{ type: "spring", stiffness: 180, damping: 18 }}
         className={cn(
-          "group relative mb-3 overflow-hidden rounded-[6px] border border-white/10 bg-[#0f0f10] shadow-[0_0_0_rgba(0,0,0,0)] hover:shadow-[0_24px_60px_rgba(0,0,0,.35)]",
+          "hover-glow-card group relative mb-3 overflow-hidden rounded-[8px] border border-white/10 bg-[#0f0f10] hover:border-[#ff7a00]/30 hover:shadow-[0_24px_80px_rgba(0,0,0,.45)]",
           heightMap[item.size]
         )}
       >
@@ -194,16 +203,18 @@ function GalleryCard({
             <img
               src={matchedWork.cover}
               alt={matchedWork.title}
-              className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.05]"
+              className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.06]"
             />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(255,255,255,.18),transparent_26%),linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.58))]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(255,255,255,.18),transparent_26%),linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,.68))]" />
           </>
         ) : (
           <>
             <div className={cn("absolute inset-0 bg-gradient-to-br", toneStyle(item.tone))} />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(255,255,255,.25),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(255,122,0,.24),transparent_25%),linear-gradient(180deg,transparent,rgba(0,0,0,.55))]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(255,255,255,.25),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(255,122,0,.24),transparent_25%),linear-gradient(180deg,transparent,rgba(0,0,0,.62))]" />
           </>
         )}
+
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,transparent_45%,rgba(0,0,0,.45)_100%)] opacity-80" />
 
         <div className="relative flex h-full flex-col justify-between p-3">
           <div className="flex items-start justify-between text-[10px] uppercase tracking-[0.22em] text-white/80">
@@ -213,12 +224,12 @@ function GalleryCard({
                 {item.badge}
               </span>
             ) : (
-              <Plus className="h-3.5 w-3.5 opacity-70" />
+              <Plus className="h-3.5 w-3.5 opacity-70 transition group-hover:rotate-90" />
             )}
           </div>
 
-          <div>
-            <div className="mb-2 h-[1px] w-10 bg-[#ff7a00]/80" />
+          <div className="translate-y-2 transition duration-300 group-hover:translate-y-0">
+            <div className="mb-2 h-[1px] w-10 bg-[#ff7a00]/80 transition group-hover:w-16" />
             <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-white/95">
               {matchedWork?.title || item.title}
             </h3>
